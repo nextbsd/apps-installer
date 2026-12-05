@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Installer Help: the book Help shows for Installer (Help → Installer
+     Help). The format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>Installer Help</title>
+</header>
+
+<chapter id="installing" name="Installing NextBSD" keywords="install setup disk new computer">
+<p>Installer puts NextBSD on a disk. It asks as little as possible: you
+choose a disk, an administrator approves, and Installer does the
+rest.</p>
+
+<caution>Installing <b>erases the whole disk you choose</b>: every
+partition and everything on it, including any other system. Copy
+anything you want to keep to another disk first.</caution>
+
+<aside>
+  <h2>The steps</h2>
+  <ol>
+    <li><b>Welcome:</b> click <b>Install</b>.</li>
+    <li><b>Choose a disk</b>, then click <b>Next</b>.</li>
+    <li>An administrator approves erasing it.</li>
+    <li><b>Installing:</b> wait a few minutes.</li>
+    <li><b>Installed:</b> <b>Restart</b> or <b>Shut Down</b>.</li>
+  </ol>
+  <related>
+    <ref id="choosing-a-disk">Choosing a disk</ref>
+    <ref id="copying">Copying this system to another disk</ref>
+  </related>
+</aside>
+
+<img src="installer-window.png" width="560"/>
+
+<p>Installer works in two ways:</p>
+<ul>
+  <li><b>From the install disc or USB stick</b>, it installs NextBSD on
+  the computer.</li>
+  <li><b>From NextBSD that is already installed</b>, it copies the
+  system you're using, with its accounts, apps and settings, onto another
+  disk.</li>
+</ul>
+
+<p>There are no other questions: no language, network, time zone or
+account screens, and no choice of how the disk is laid out. Installer
+installs NextBSD itself; apps come from Software.</p>
+</chapter>
+
+<chapter id="choosing-a-disk" name="Choosing a disk" keywords="disk erase partition size small usb select next">
+<p><b>Choose a disk</b> lists the disks connected to the computer. The
+first disk that can be used is already selected, so <b>check which disk
+is selected before you click Next</b>.</p>
+
+<p>Under the selected disk, its partitions are listed with their size and
+what's on them (for example EFI, ZFS, FAT or NTFS), or <b>No
+partitions</b>. That is everything that will be erased.</p>
+
+<aside>
+  <h2>Disks you can't choose</h2>
+  <table>
+    <tr><td><b>This is the installer</b></td><td>The disk Installer started from.</td></tr>
+    <tr><td><b>This is the current system</b></td><td>The disk the NextBSD you're using runs from.</td></tr>
+    <tr><td><b>Too small</b></td><td>NextBSD needs a disk of at least 32 GB.</td></tr>
+  </table>
+  <related>
+    <ref id="trouble">If something doesn't work</ref>
+  </related>
+</aside>
+
+<p>The list follows disks as you connect and disconnect them, every few
+seconds. If no disk can be used, Installer says so under the list.</p>
+
+<h2>Next erases the disk</h2>
+<p>When you click <b>Next</b>, Installer asks for an administrator's
+approval, and names the disk it's about to erase. That is the last
+chance to stop: click <b>Cancel</b> and nothing is changed. Once it's
+approved, Installer erases the disk straight away and starts
+installing, without asking again.</p>
+
+<p>Before anything is erased, NextBSD checks the disk once more. If it's
+the disk the system runs from, or too small, nothing is erased and
+Installer says <b>This disk can't be used</b>.</p>
+</chapter>
+
+<chapter id="copying" name="Copying this system to another disk" keywords="copy clone move new disk migrate">
+<p>Opened on NextBSD that is already installed, Installer says
+<b>NextBSD is already installed</b> and offers to install it on another
+disk, as a copy of this system. This is how you move NextBSD to a new
+disk.</p>
+
+<ul>
+  <li>The copy has the same accounts, apps and settings as the system
+  you're using.</li>
+  <li>The disk the system runs from can't be chosen. If no other disk is
+  connected, Installer asks you to connect one.</li>
+  <li>The disk you choose is erased first, just as for a new install, and
+  the administrator's approval names it.</li>
+</ul>
+</chapter>
+
+<chapter id="while-installing" name="While it installs" keywords="progress time remaining restart shut down finished">
+<p>Installing shows one progress bar, what Installer is doing
+(<b>Preparing the disk…</b>, <b>Copying NextBSD…</b>, <b>Setting up…</b>,
+<b>Finishing…</b>) and about how long is left. It takes a few
+minutes.</p>
+
+<caution>While it installs, the window can't be closed and you can't quit
+Installer. Don't disconnect the disk or turn off the
+computer.</caution>
+
+<p>When it's done, Installer says <b>NextBSD is installed</b> and how long
+it took. Click <b>Restart</b> to start the computer again, or <b>Shut
+Down</b> to turn it off.</p>
+</chapter>
+
+<chapter id="trouble" name="If something doesn't work" keywords="problem error failed try again another disk">
+<h2>NextBSD couldn't be installed</h2>
+<p>If installing stops part way, Installer says <b>NextBSD couldn't be
+installed</b>. Installer says nothing on the disk can be used: it
+may already have been erased, so treat what was on it as gone.</p>
+<ul>
+  <li><b>Try Again</b> asks for an administrator's approval again, then
+  erases the same disk and installs from the start.</li>
+  <li><b>Choose Another Disk</b> goes back to the list of disks.</li>
+</ul>
+
+<h2>Other messages</h2>
+<table>
+  <tr><th>What it says</th><th>What to do</th></tr>
+  <tr><td>No disk is big enough</td><td>Connect a disk of at least 32 GB. It appears in the list within a few seconds.</td></tr>
+  <tr><td>Connect another disk to install NextBSD on it</td><td>Copying this system needs a second disk. Connect one.</td></tr>
+  <tr><td>This disk can't be used. Choose another disk.</td><td>NextBSD checked the disk again and won't erase it. Nothing was changed.</td></tr>
+  <tr><td>Installer can't find the install engine</td><td>Part of NextBSD that Installer needs is missing, and Installer quits. Nothing was changed.</td></tr>
+</table>
+
+<p>If an administrator's approval is cancelled, nothing is erased.</p>
+</chapter>
+</document>
