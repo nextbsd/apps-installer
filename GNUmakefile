@@ -15,7 +15,7 @@ include $(GNUSTEP_MAKEFILES)/common.make
 APP_NAME = Installer
 Installer_OBJC_FILES = main.m ISController.m ISDisks.m ISViews.m
 Installer_HEADER_FILES = ISController.h ISDisks.h ISViews.h
-Installer_RESOURCE_FILES = Resources/Installer.png
+Installer_RESOURCE_FILES = Resources/Installer.png Resources/Installer.help
 Installer_APPLICATION_ICON = Installer.png
 Installer_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 Installer_SUBPROJECTS = Frameworks/NBSettings
