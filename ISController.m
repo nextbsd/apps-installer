@@ -15,14 +15,21 @@
 
 #include <math.h>
 
-/* Layout, in points, as the mockup's. */
+/* Layout, in points, as the mockup's, spaced as the theme's
+   AppearanceMetrics.h says (nextbsd/nextbsd#871). */
 #define ISWindowWidth 560.0
 #define ISBodyHeight 350.0
 #define ISFootHeight 50.0
-#define ISMarginX 24.0
-#define ISMarginTop 22.0
-#define ISButtonHeight 26.0
-#define ISButtonMinWidth 96.0
+#define ISMarginX 24.0		/* METRICS_CONTENT_SIDE_MARGIN */
+#define ISMarginTop 15.0	/* METRICS_CONTENT_TOP_MARGIN */
+#define ISMarginBottom 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
+#define ISButtonHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define ISButtonMinWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
+#define ISButtonGap 12.0	/* METRICS_BUTTON_HORIZ_INTERSPACE */
+#define ISIconSide 64.0		/* METRICS_ICON_SIDE */
+#define ISLabelGap 8.0		/* METRICS_SPACE_8: a control and its label */
+#define ISStackGap 16.0		/* METRICS_SPACE_16: two controls stacked */
+#define ISBoxInset 16.0		/* METRICS_SPACE_16: a box's edge and content */
 #define ISListTall 236.0
 #define ISListShort 168.0
 
@@ -469,10 +476,10 @@ ISTitleFont (void)
   while ((b = [e nextObject]) != nil)
     {
       x -= NSWidth ([b frame]);
-      [b setFrameOrigin:NSMakePoint (x, floor ((ISFootHeight
-                                                - ISButtonHeight) / 2) + 2)];
+      [b setFrameOrigin:NSMakePoint (x, ISFootHeight - ISMarginBottom
+                                        - ISButtonHeight)];
       [foot addSubview:b];
-      x -= 12;
+      x -= ISButtonGap;
     }
   return foot;
 }
@@ -489,7 +496,9 @@ ISTitleFont (void)
   ISIconView *icon = AUTORELEASE ([[ISIconView alloc]
                                     initWithFrame:NSMakeRect (0, 0, 68,
                                                               68)]);
-  CGFloat x = 68 + 18;
+  /* The text 16 beyond the 64-point icon, as in an alert; the view is
+     wider for the badge. */
+  CGFloat x = ISIconSide + ISStackGap;
   NSTextField *label;
 
   [icon setBadge:badge];
@@ -570,7 +579,7 @@ ISTitleFont (void)
                    @"Everything on the selected disk will be erased.", nil);
   [label setTextColor:ISSecondaryColor ()];
   [view addSubview:label];
-  y += 20 + 14;
+  y += 20 + ISStackGap;
 
   scroll = AUTORELEASE ([[NSScrollView alloc]
                           initWithFrame:NSMakeRect (ISMarginX, y, width,
@@ -606,13 +615,13 @@ ISTitleFont (void)
   [column setEditable:NO];
   [column setDataCell:AUTORELEASE ([[ISCenteredCell alloc] init])];
   [[column dataCell] setAlignment:NSRightTextAlignment];
-  [[column dataCell] setFont:[NSFont systemFontOfSize:11.5]];
+  [[column dataCell] setFont:[NSFont systemFontOfSize:11]];
   [table addTableColumn:column];
   [table setDataSource:(id)self];
   [table setDelegate:(id)self];
   [scroll setDocumentView:table];
   [view addSubview:scroll];
-  y += NSHeight ([scroll frame]) + 16;
+  y += NSHeight ([scroll frame]) + ISStackGap;
 
   if (!any)
     {
@@ -627,15 +636,19 @@ ISTitleFont (void)
       [box setContentViewMargins:NSZeroSize];
       inside = [box contentView];
       warn = AUTORELEASE ([[NSImageView alloc]
-                            initWithFrame:NSMakeRect (12, floor ((NSHeight
+                            initWithFrame:NSMakeRect (ISBoxInset,
+                                                      floor ((NSHeight
                                                                   ([inside frame])
                                                                   - 18) / 2),
                                                       18, 18)]);
       [warn setImage:ISWarningImage ()];
       [warn setEditable:NO];
       [inside addSubview:warn];
-      label = ISLabel (NSMakeRect (40, floor ((NSHeight ([inside frame])
-                                               - 20) / 2), width - 52, 20),
+      label = ISLabel (NSMakeRect (ISBoxInset + 18 + ISLabelGap,
+                                   floor ((NSHeight ([inside frame])
+                                           - 20) / 2),
+                                   width - 2 * ISBoxInset - 18 - ISLabelGap,
+                                   20),
                        [probe isInstalledSystem]
                        ? @"Connect another disk to install NextBSD on it."
                        : [NSString stringWithFormat:
@@ -671,16 +684,16 @@ ISTitleFont (void)
                        initWithFrame:NSMakeRect (ISMarginX, y, width, 14)]);
   [bar setDoubleValue:1];
   [view addSubview:bar];
-  y += 14 + 6;
+  y += 14 + ISLabelGap;
   statusText = ISLabel (NSMakeRect (ISMarginX, y, width / 2, 18),
                         @"Preparing the disk…",
-                        [NSFont systemFontOfSize:12]);
+                        [NSFont systemFontOfSize:11]);
   [statusText setTextColor:ISSecondaryColor ()];
   [view addSubview:statusText];
   remainingText = ISLabel (NSMakeRect (ISMarginX + width / 2, y, width / 2,
                                        18),
                            @"Calculating time remaining…",
-                           [NSFont systemFontOfSize:12]);
+                           [NSFont systemFontOfSize:11]);
   [remainingText setAlignment:NSRightTextAlignment];
   [remainingText setTextColor:ISSecondaryColor ()];
   [view addSubview:remainingText];
