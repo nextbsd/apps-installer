@@ -36,7 +36,7 @@ static NSString *const ISLibexecDefault = @"/usr/libexec/nextbsd-installer";
 
 - (NSString *)name
 {
-  return _label != nil ? _label : @"Partition";
+  return _label != nil ? _label : NSLocalizedString (@"Partition", @"");
 }
 
 - (NSString *)sizeString
@@ -51,7 +51,7 @@ static NSString *const ISLibexecDefault = @"/usr/libexec/nextbsd-installer";
     case 'M': unit = @"MB"; break;
     case 'G': unit = @"GB"; break;
     case 'T': unit = @"TB"; break;
-    case 'B': return [NSString stringWithFormat:@"%@ bytes",
+    case 'B': return [NSString stringWithFormat:NSLocalizedString (@"%@ bytes", @""),
                                [_size substringToIndex:n - 1]];
     }
   if (unit == nil)
@@ -66,13 +66,13 @@ static NSString *const ISLibexecDefault = @"/usr/libexec/nextbsd-installer";
     @"ZFS", @"zfs",
     @"UFS", @"ufs",
     @"FAT", @"msdosfs",
-    @"Boot code", @"freebsd-boot",
-    @"Swap", @"freebsd-swap",
+    NSLocalizedString (@"Boot code", @""), @"freebsd-boot",
+    NSLocalizedString (@"Swap", @""), @"freebsd-swap",
     @"NTFS", @"ntfs",
-    @"Windows recovery", @"ms-recovery",
-    @"Windows reserved", @"ms-reserved",
+    NSLocalizedString (@"Windows recovery", @""), @"ms-recovery",
+    NSLocalizedString (@"Windows reserved", @""), @"ms-reserved",
     @"Linux", @"linux-data",
-    @"Linux swap", @"linux-swap",
+    NSLocalizedString (@"Linux swap", @""), @"linux-swap",
     @"APFS", @"apple-apfs",
     @"HFS+", @"apple-hfs",
     nil];
@@ -80,7 +80,7 @@ static NSString *const ISLibexecDefault = @"/usr/libexec/nextbsd-installer";
   NSRange r;
 
   if (kind == nil)
-    kind = [_type length] > 0 ? _type : @"Unknown";
+    kind = [_type length] > 0 ? _type : NSLocalizedString (@"Unknown", @"A partition's kind");
   /* "(zpool: NextBSD)" -> "ZFS (pool NextBSD)" */
   r = [_note rangeOfString:@"zpool: "];
   if (r.location != NSNotFound)
@@ -89,7 +89,7 @@ static NSString *const ISLibexecDefault = @"/usr/libexec/nextbsd-installer";
 
       if ([pool hasSuffix:@")"])
         pool = [pool substringToIndex:[pool length] - 1];
-      return [NSString stringWithFormat:@"%@ (pool %@)", kind, pool];
+      return [NSString stringWithFormat:NSLocalizedString (@"%@ (pool %@)", @"A partition's kind, and its ZFS pool"), kind, pool];
     }
   return kind;
 }

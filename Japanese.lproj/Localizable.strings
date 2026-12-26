@@ -1,0 +1,254 @@
+/* The app's name, as alert titles — ISController.m:37 */
+"Installer" = "インストーラ";
+
+/* ISController.m:162, ISController.m:372 */
+"Quit" = "終了";
+
+/* ISController.m:163 */
+"Installer can't find the install engine (/usr/libexec/nextbsd-installer)." = "インストール用のプログラム (/usr/libexec/nextbsd-installer) が見つかりません。";
+
+/* ISController.m:224 */
+"No partitions" = "パーティションなし";
+
+/* ISController.m:356, ISController.m:363 */
+"Edit" = "編集";
+
+/* ISController.m:359 */
+"About Installer" = "インストーラについて";
+
+/* ISController.m:364 */
+"Cut" = "カット";
+
+/* ISController.m:365 */
+"Copy" = "コピー";
+
+/* ISController.m:366 */
+"Paste" = "ペースト";
+
+/* ISController.m:368 */
+"Select All" = "すべてを選択";
+
+/* ISController.m:371 */
+"Hide" = "隠す";
+
+/* ISController.m:539 */
+"Welcome to NextBSD" = "NextBSD へようこそ";
+
+/* ISController.m:545 */
+"NextBSD is already installed. Install it on another disk to make a copy of this system." = "NextBSD はすでにインストールされています。別のディスクにインストールすると、このシステムのコピーを作れます。";
+
+/* ISController.m:548 */
+"Install NextBSD on this computer." = "このコンピュータに NextBSD をインストールします。";
+
+/* ISController.m:555 */
+"Install" = "インストール";
+
+/* ISController.m:578 */
+"Choose a disk" = "ディスクを選択";
+
+/* ISController.m:581 */
+"Everything on the selected disk will be erased." = "選択したディスクの内容はすべて消去されます。";
+
+/* ISController.m:655 */
+"Connect another disk to install NextBSD on it." = "NextBSD をインストールするには、別のディスクを接続してください。";
+
+/* ISController.m:658 */
+"No disk is big enough. NextBSD needs a disk of at least %ld GB." = "十分な容量のディスクがありません。NextBSD には %ld GB 以上のディスクが必要です。";
+
+/* ISController.m:667 */
+"Next" = "次へ";
+
+/* ISController.m:669 */
+"Back" = "戻る";
+
+/* ISController.m:683 */
+"Installing NextBSD" = "NextBSD をインストール中";
+
+/* ISController.m:684 */
+"This takes a few minutes." = "数分かかります。";
+
+/* ISController.m:694, ISController.m:963 */
+"Preparing the disk…" = "ディスクを準備中...";
+
+/* ISController.m:700, ISController.m:1010, ISController.m:1017 */
+"Calculating time remaining…" = "残り時間を計算中...";
+
+/* ISController.m:713 */
+"NextBSD couldn’t be installed" = "NextBSD をインストールできませんでした";
+
+/* ISController.m:715 */
+"Nothing on the disk can be used. Try again, or choose another disk." = "ディスクの内容は使えなくなりました。もう一度試すか、別のディスクを選択してください。";
+
+/* ISController.m:723 */
+"Choose Another Disk" = "別のディスクを選択";
+
+/* ISController.m:726 */
+"Try Again" = "もう一度試す";
+
+/* ISController.m:744 */
+"The installation took 1 second." = "インストールにかかった時間は 1 秒です。";
+
+/* ISController.m:746 */
+"The installation took %ld seconds." = "インストールにかかった時間は %ld 秒です。";
+
+/* ISController.m:749 */
+"The installation took %ld min %ld s." = "インストールにかかった時間は %ld 分 %ld 秒です。";
+
+/* ISController.m:751 */
+"NextBSD is installed" = "NextBSD をインストールしました";
+
+/* ISController.m:758 */
+"Restart" = "再起動";
+
+/* ISController.m:759 */
+"Shut Down" = "電源オフ";
+
+/* ISController.m:774 */
+"This is the current system" = "現在のシステム";
+
+/* ISController.m:775 */
+"This is the installer" = "インストーラのディスク";
+
+/* ISController.m:777 */
+"Too small" = "容量不足";
+
+/* What the password panel asks to do, after “Installer wants to” — ISController.m:920 */
+"erase “%@” and copy this system onto it" = "「%@」を消去して、このシステムをコピー";
+
+/* What the password panel asks to do, after “Installer wants to” — ISController.m:924 */
+"erase “%@” and install NextBSD on it" = "「%@」を消去して、NextBSD をインストール";
+
+/* ISController.m:937, ISController.m:1045, Frameworks/NBSettings/NBAuthorizationPanel.m:93, Frameworks/NBSettings/NBAuthorizationPanel.m:305 */
+"OK" = "OK";
+
+/* ISController.m:939 */
+"This disk can't be used. Choose another disk." = "このディスクは使えません。別のディスクを選択してください。";
+
+/* ISController.m:964 */
+"Copying NextBSD…" = "NextBSD をコピー中...";
+
+/* ISController.m:965 */
+"Setting up…" = "設定中...";
+
+/* ISController.m:966 */
+"Finishing…" = "仕上げ中...";
+
+/* ISController.m:1008, ISController.m:1021 */
+"Less than a minute remaining" = "残り 1 分未満";
+
+/* ISController.m:1024 */
+"About 1 minute remaining" = "残り約 1 分";
+
+/* ISController.m:1026 */
+"About %ld minutes remaining" = "残り約 %ld 分";
+
+/* ISDisks.m:39 */
+"Partition" = "パーティション";
+
+/* ISDisks.m:54 */
+"%@ bytes" = "%@ バイト";
+
+/* ISDisks.m:69 */
+"Boot code" = "ブートコード";
+
+/* ISDisks.m:70 */
+"Swap" = "スワップ";
+
+/* ISDisks.m:72 */
+"Windows recovery" = "Windows 回復";
+
+/* ISDisks.m:73 */
+"Windows reserved" = "Windows 予約";
+
+/* ISDisks.m:75 */
+"Linux swap" = "Linux スワップ";
+
+/* A partition's kind — ISDisks.m:83 */
+"Unknown" = "不明";
+
+/* A partition's kind, and its ZFS pool — ISDisks.m:92 */
+"%@ (pool %@)" = "%@ (プール %@)";
+
+/* Frameworks/NBSettings/NBAuthorization.m:156 */
+"Done." = "完了しました。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:158 */
+"Only the user at the computer's screen can change this." = "これを変更できるのは、このコンピュータの画面の前にいるユーザだけです。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:160 */
+"You aren't allowed to change this." = "これを変更する権限がありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:162, Frameworks/NBSettings/NBAuthorizationPanel.m:466 */
+"Click the lock to make changes." = "変更するにはカギをクリックしてください。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:164 */
+"The name or password wasn't right." = "名前またはパスワードが正しくありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:166 */
+"That account isn't an administrator's." = "そのアカウントは管理者ではありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:168 */
+"This setting has no rule in SettingsRights.plist." = "この設定には SettingsRights.plist の規則がありません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:170 */
+"That value isn't allowed." = "その値は使えません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:172 */
+"This computer doesn't support that setting." = "このコンピュータはその設定に対応していません。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:174 */
+"The change couldn't be made." = "変更できませんでした。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:176 */
+"There's already an account with that name." = "その名前のアカウントはすでにあります。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:178 */
+"That's the only administrator. Make another account an administrator first." = "これは唯一の管理者です。先に別のアカウントを管理者にしてください。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:181 */
+"That account is logged in at the computer's screen." = "そのアカウントはこのコンピュータの画面でログイン中です。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:183 */
+"Another install is already running." = "別のインストールがすでに実行中です。";
+
+/* Frameworks/NBSettings/NBAuthorization.m:186 */
+"The settings helper (org.nextbsd.SettingsHelper) isn't available." = "設定ヘルパ (org.nextbsd.SettingsHelper) を利用できません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:196 */
+"Allow changes?" = "変更を許可しますか?";
+
+/* The app, what it wants to do, the account — Frameworks/NBSettings/NBAuthorizationPanel.m:201 */
+"%@ wants to %@. Your account (%@) has no password, so none is asked for." = "%1$@ が次の操作をしようとしています: %2$@。お使いのアカウント (%3$@) にはパスワードがないため、パスワードは求められません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:210 */
+"Allow" = "許可";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:211, Frameworks/NBSettings/NBAuthorizationPanel.m:284 */
+"Cancel" = "キャンセル";
+
+/* The app — Frameworks/NBSettings/NBAuthorizationPanel.m:234 */
+"%@ wants to make changes." = "%@ が変更を加えようとしています。";
+
+/* What the app wants to do — Frameworks/NBSettings/NBAuthorizationPanel.m:240 */
+"Enter your password to allow this: %@." = "次の操作を許可するには、パスワードを入力してください: %@。";
+
+/* What the app wants to do — Frameworks/NBSettings/NBAuthorizationPanel.m:243 */
+"Enter an administrator's name and password to allow this: %@." = "次の操作を許可するには、管理者の名前とパスワードを入力してください: %@。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:252 */
+"Name:" = "名前:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:265 */
+"Password:" = "パスワード:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:283 */
+"Unlock" = "ロック解除";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:460 */
+"The settings helper isn't available." = "設定ヘルパを利用できません。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:462 */
+"Only the user at the screen can unlock." = "画面の前のユーザだけが解除できます。";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:465 */
+"Click the lock to prevent further changes." = "カギをクリックすると変更できなくなります。";
