@@ -16,6 +16,10 @@ APP_NAME = Installer
 Installer_OBJC_FILES = main.m ISController.m ISDisks.m ISViews.m
 Installer_HEADER_FILES = ISController.h ISDisks.h ISViews.h
 Installer_RESOURCE_FILES = Resources/Installer.png Resources/Installer.help
+# The words on screen: English.lproj (made with ja-localization's
+# extract-strings.py from the NSLocalizedString calls), and translations.
+Installer_LANGUAGES = English Japanese
+Installer_LOCALIZED_RESOURCE_FILES = Localizable.strings
 Installer_APPLICATION_ICON = Installer.png
 Installer_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 Installer_SUBPROJECTS = Frameworks/NBSettings

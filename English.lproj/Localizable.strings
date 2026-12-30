@@ -1,0 +1,254 @@
+/* The app's name, as alert titles — ISController.m:37 */
+"Installer" = "Installer";
+
+/* ISController.m:162, ISController.m:372 */
+"Quit" = "Quit";
+
+/* ISController.m:163 */
+"Installer can't find the install engine (/usr/libexec/nextbsd-installer)." = "Installer can't find the install engine (/usr/libexec/nextbsd-installer).";
+
+/* ISController.m:224 */
+"No partitions" = "No partitions";
+
+/* ISController.m:356, ISController.m:363 */
+"Edit" = "Edit";
+
+/* ISController.m:359 */
+"About Installer" = "About Installer";
+
+/* ISController.m:364 */
+"Cut" = "Cut";
+
+/* ISController.m:365 */
+"Copy" = "Copy";
+
+/* ISController.m:366 */
+"Paste" = "Paste";
+
+/* ISController.m:368 */
+"Select All" = "Select All";
+
+/* ISController.m:371 */
+"Hide" = "Hide";
+
+/* ISController.m:539 */
+"Welcome to NextBSD" = "Welcome to NextBSD";
+
+/* ISController.m:545 */
+"NextBSD is already installed. Install it on another disk to make a copy of this system." = "NextBSD is already installed. Install it on another disk to make a copy of this system.";
+
+/* ISController.m:548 */
+"Install NextBSD on this computer." = "Install NextBSD on this computer.";
+
+/* ISController.m:555 */
+"Install" = "Install";
+
+/* ISController.m:578 */
+"Choose a disk" = "Choose a disk";
+
+/* ISController.m:581 */
+"Everything on the selected disk will be erased." = "Everything on the selected disk will be erased.";
+
+/* ISController.m:655 */
+"Connect another disk to install NextBSD on it." = "Connect another disk to install NextBSD on it.";
+
+/* ISController.m:658 */
+"No disk is big enough. NextBSD needs a disk of at least %ld GB." = "No disk is big enough. NextBSD needs a disk of at least %ld GB.";
+
+/* ISController.m:667 */
+"Next" = "Next";
+
+/* ISController.m:669 */
+"Back" = "Back";
+
+/* ISController.m:683 */
+"Installing NextBSD" = "Installing NextBSD";
+
+/* ISController.m:684 */
+"This takes a few minutes." = "This takes a few minutes.";
+
+/* ISController.m:694, ISController.m:963 */
+"Preparing the disk…" = "Preparing the disk…";
+
+/* ISController.m:700, ISController.m:1010, ISController.m:1017 */
+"Calculating time remaining…" = "Calculating time remaining…";
+
+/* ISController.m:713 */
+"NextBSD couldn’t be installed" = "NextBSD couldn’t be installed";
+
+/* ISController.m:715 */
+"Nothing on the disk can be used. Try again, or choose another disk." = "Nothing on the disk can be used. Try again, or choose another disk.";
+
+/* ISController.m:723 */
+"Choose Another Disk" = "Choose Another Disk";
+
+/* ISController.m:726 */
+"Try Again" = "Try Again";
+
+/* ISController.m:744 */
+"The installation took 1 second." = "The installation took 1 second.";
+
+/* ISController.m:746 */
+"The installation took %ld seconds." = "The installation took %ld seconds.";
+
+/* ISController.m:749 */
+"The installation took %ld min %ld s." = "The installation took %ld min %ld s.";
+
+/* ISController.m:751 */
+"NextBSD is installed" = "NextBSD is installed";
+
+/* ISController.m:758 */
+"Restart" = "Restart";
+
+/* ISController.m:759 */
+"Shut Down" = "Shut Down";
+
+/* ISController.m:774 */
+"This is the current system" = "This is the current system";
+
+/* ISController.m:775 */
+"This is the installer" = "This is the installer";
+
+/* ISController.m:777 */
+"Too small" = "Too small";
+
+/* What the password panel asks to do, after “Installer wants to” — ISController.m:920 */
+"erase “%@” and copy this system onto it" = "erase “%@” and copy this system onto it";
+
+/* What the password panel asks to do, after “Installer wants to” — ISController.m:924 */
+"erase “%@” and install NextBSD on it" = "erase “%@” and install NextBSD on it";
+
+/* ISController.m:937, ISController.m:1045, Frameworks/NBSettings/NBAuthorizationPanel.m:93, Frameworks/NBSettings/NBAuthorizationPanel.m:305 */
+"OK" = "OK";
+
+/* ISController.m:939 */
+"This disk can't be used. Choose another disk." = "This disk can't be used. Choose another disk.";
+
+/* ISController.m:964 */
+"Copying NextBSD…" = "Copying NextBSD…";
+
+/* ISController.m:965 */
+"Setting up…" = "Setting up…";
+
+/* ISController.m:966 */
+"Finishing…" = "Finishing…";
+
+/* ISController.m:1008, ISController.m:1021 */
+"Less than a minute remaining" = "Less than a minute remaining";
+
+/* ISController.m:1024 */
+"About 1 minute remaining" = "About 1 minute remaining";
+
+/* ISController.m:1026 */
+"About %ld minutes remaining" = "About %ld minutes remaining";
+
+/* ISDisks.m:39 */
+"Partition" = "Partition";
+
+/* ISDisks.m:54 */
+"%@ bytes" = "%@ bytes";
+
+/* ISDisks.m:69 */
+"Boot code" = "Boot code";
+
+/* ISDisks.m:70 */
+"Swap" = "Swap";
+
+/* ISDisks.m:72 */
+"Windows recovery" = "Windows recovery";
+
+/* ISDisks.m:73 */
+"Windows reserved" = "Windows reserved";
+
+/* ISDisks.m:75 */
+"Linux swap" = "Linux swap";
+
+/* A partition's kind — ISDisks.m:83 */
+"Unknown" = "Unknown";
+
+/* A partition's kind, and its ZFS pool — ISDisks.m:92 */
+"%@ (pool %@)" = "%@ (pool %@)";
+
+/* Frameworks/NBSettings/NBAuthorization.m:156 */
+"Done." = "Done.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:158 */
+"Only the user at the computer's screen can change this." = "Only the user at the computer's screen can change this.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:160 */
+"You aren't allowed to change this." = "You aren't allowed to change this.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:162, Frameworks/NBSettings/NBAuthorizationPanel.m:466 */
+"Click the lock to make changes." = "Click the lock to make changes.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:164 */
+"The name or password wasn't right." = "The name or password wasn't right.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:166 */
+"That account isn't an administrator's." = "That account isn't an administrator's.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:168 */
+"This setting has no rule in SettingsRights.plist." = "This setting has no rule in SettingsRights.plist.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:170 */
+"That value isn't allowed." = "That value isn't allowed.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:172 */
+"This computer doesn't support that setting." = "This computer doesn't support that setting.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:174 */
+"The change couldn't be made." = "The change couldn't be made.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:176 */
+"There's already an account with that name." = "There's already an account with that name.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:178 */
+"That's the only administrator. Make another account an administrator first." = "That's the only administrator. Make another account an administrator first.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:181 */
+"That account is logged in at the computer's screen." = "That account is logged in at the computer's screen.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:183 */
+"Another install is already running." = "Another install is already running.";
+
+/* Frameworks/NBSettings/NBAuthorization.m:186 */
+"The settings helper (org.nextbsd.SettingsHelper) isn't available." = "The settings helper (org.nextbsd.SettingsHelper) isn't available.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:196 */
+"Allow changes?" = "Allow changes?";
+
+/* The app, what it wants to do, the account — Frameworks/NBSettings/NBAuthorizationPanel.m:201 */
+"%@ wants to %@. Your account (%@) has no password, so none is asked for." = "%@ wants to %@. Your account (%@) has no password, so none is asked for.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:210 */
+"Allow" = "Allow";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:211, Frameworks/NBSettings/NBAuthorizationPanel.m:284 */
+"Cancel" = "Cancel";
+
+/* The app — Frameworks/NBSettings/NBAuthorizationPanel.m:234 */
+"%@ wants to make changes." = "%@ wants to make changes.";
+
+/* What the app wants to do — Frameworks/NBSettings/NBAuthorizationPanel.m:240 */
+"Enter your password to allow this: %@." = "Enter your password to allow this: %@.";
+
+/* What the app wants to do — Frameworks/NBSettings/NBAuthorizationPanel.m:243 */
+"Enter an administrator's name and password to allow this: %@." = "Enter an administrator's name and password to allow this: %@.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:252 */
+"Name:" = "Name:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:265 */
+"Password:" = "Password:";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:283 */
+"Unlock" = "Unlock";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:460 */
+"The settings helper isn't available." = "The settings helper isn't available.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:462 */
+"Only the user at the screen can unlock." = "Only the user at the screen can unlock.";
+
+/* Frameworks/NBSettings/NBAuthorizationPanel.m:465 */
+"Click the lock to prevent further changes." = "Click the lock to prevent further changes.";

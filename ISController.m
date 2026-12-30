@@ -34,7 +34,7 @@
 #define ISListShort 168.0
 
 static NSString *const ISRight = @"org.nextbsd.installer";
-static NSString *const ISTitle = @"Installer";
+#define ISTitle NSLocalizedString (@"Installer", @"The app's name, as alert titles")
 
 /* How often the disk list is read again while it shows, and how often
    the install is asked how it's going. */
@@ -159,9 +159,10 @@ ISTitleFont (void)
   if (![probe isValid])
     {
       NSRunAlertPanel (ISTitle,
-                       @"Installer can't find the install engine "
-                       @"(/usr/libexec/nextbsd-installer).",
-                       @"Quit", nil, nil);
+                       @"%@", NSLocalizedString (@"Quit", @""), nil, nil,
+                       NSLocalizedString (@"Installer can't find the install "
+                                          @"engine (/usr/libexec/nextbsd-installer).",
+                                          @""));
       [NSApp terminate:self];
       return;
     }
@@ -220,7 +221,7 @@ ISTitleFont (void)
       if ([[disk volumes] count] > 0)
         [list addObjectsFromArray:[disk volumes]];
       else
-        [list addObject:@"No partitions"];
+        [list addObject:NSLocalizedString (@"No partitions", @"")];
     }
   ASSIGN (rows, list);
 }
@@ -352,23 +353,23 @@ ISTitleFont (void)
 - (void)buildMenu
 {
   NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:ISTitle]);
-  NSMenu *edit = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Edit"]);
+  NSMenu *edit = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString (@"Edit", @"")]);
   id<NSMenuItem> item;
 
-  [menu addItemWithTitle:@"About Installer"
+  [menu addItemWithTitle:NSLocalizedString (@"About Installer", @"")
                   action:@selector (orderFrontStandardAboutPanel:)
            keyEquivalent:@""];
   /* The authorization panel's password field takes typing. */
-  item = [menu addItemWithTitle:@"Edit" action:NULL keyEquivalent:@""];
-  [edit addItemWithTitle:@"Cut" action:@selector (cut:) keyEquivalent:@"x"];
-  [edit addItemWithTitle:@"Copy" action:@selector (copy:) keyEquivalent:@"c"];
-  [edit addItemWithTitle:@"Paste" action:@selector (paste:)
+  item = [menu addItemWithTitle:NSLocalizedString (@"Edit", @"") action:NULL keyEquivalent:@""];
+  [edit addItemWithTitle:NSLocalizedString (@"Cut", @"") action:@selector (cut:) keyEquivalent:@"x"];
+  [edit addItemWithTitle:NSLocalizedString (@"Copy", @"") action:@selector (copy:) keyEquivalent:@"c"];
+  [edit addItemWithTitle:NSLocalizedString (@"Paste", @"") action:@selector (paste:)
            keyEquivalent:@"v"];
-  [edit addItemWithTitle:@"Select All" action:@selector (selectAll:)
+  [edit addItemWithTitle:NSLocalizedString (@"Select All", @"") action:@selector (selectAll:)
            keyEquivalent:@"a"];
   [menu setSubmenu:edit forItem:item];
-  [menu addItemWithTitle:@"Hide" action:@selector (hide:) keyEquivalent:@"h"];
-  [menu addItemWithTitle:@"Quit" action:@selector (terminate:)
+  [menu addItemWithTitle:NSLocalizedString (@"Hide", @"") action:@selector (hide:) keyEquivalent:@"h"];
+  [menu addItemWithTitle:NSLocalizedString (@"Quit", @"") action:@selector (terminate:)
            keyEquivalent:@"q"];
   [NSApp setMainMenu:menu];
 }
@@ -492,7 +493,7 @@ ISTitleFont (void)
   ISFlippedView *head = AUTORELEASE ([[ISFlippedView alloc]
                                        initWithFrame:NSMakeRect
                                          (ISMarginX, ISMarginTop, width,
-                                          68)]);
+                                          76)]);
   ISIconView *icon = AUTORELEASE ([[ISIconView alloc]
                                     initWithFrame:NSMakeRect (0, 0, 68,
                                                               68)]);
@@ -507,7 +508,9 @@ ISTitleFont (void)
                             ISTitleFont ())];
   if (subtitle != nil)
     {
-      label = ISLabel (NSMakeRect (x, 32, width - x, 36), subtitle, nil);
+      /* Room for two lines of any script's font: Japanese lines are
+         taller than Latin ones, and a third line is never needed. */
+      label = ISLabel (NSMakeRect (x, 32, width - x, 44), subtitle, nil);
       [[label cell] setWraps:YES];
       [label setTextColor:ISSecondaryColor ()];
       [head addSubview:label];
@@ -535,22 +538,23 @@ ISTitleFont (void)
   [view addSubview:icon];
   y += 72 + 14;
   label = ISLabel (NSMakeRect (ISMarginX, y, width, 26),
-                   @"Welcome to NextBSD", ISTitleFont ());
+                   NSLocalizedString (@"Welcome to NextBSD", @""), ISTitleFont ());
   [label setAlignment:NSCenterTextAlignment];
   [view addSubview:label];
   y += 30;
   label = ISLabel (NSMakeRect (ISMarginX, y, width, 40),
                    [probe isInstalledSystem]
-                   ? @"NextBSD is already installed. Install it on another "
-                     @"disk to make a copy of this system."
-                   : @"Install NextBSD on this computer.", nil);
+                   ? NSLocalizedString (@"NextBSD is already installed. "
+                                        @"Install it on another disk to make "
+                                        @"a copy of this system.", @"")
+                   : NSLocalizedString (@"Install NextBSD on this computer.", @""), nil);
   [label setAlignment:NSCenterTextAlignment];
   [[label cell] setWraps:YES];
   [label setTextColor:ISSecondaryColor ()];
   [view addSubview:label];
 
   [view addSubview:[self footWithButtons:
-      [NSArray arrayWithObject:[self button:@"Install"
+      [NSArray arrayWithObject:[self button:NSLocalizedString (@"Install", @"")
                                      action:@selector (welcomeInstall:)
                                     primary:YES]]]];
   return view;
@@ -573,10 +577,10 @@ ISTitleFont (void)
     any |= [self isUsable:disk];
 
   [view addSubview:ISLabel (NSMakeRect (ISMarginX, y, width, 26),
-                            @"Choose a disk", ISTitleFont ())];
+                            NSLocalizedString (@"Choose a disk", @""), ISTitleFont ())];
   y += 26;
   label = ISLabel (NSMakeRect (ISMarginX, y, width, 20),
-                   @"Everything on the selected disk will be erased.", nil);
+                   NSLocalizedString (@"Everything on the selected disk will be erased.", @""), nil);
   [label setTextColor:ISSecondaryColor ()];
   [view addSubview:label];
   y += 20 + ISStackGap;
@@ -650,18 +654,21 @@ ISTitleFont (void)
                                    width - 2 * ISBoxInset - 18 - ISLabelGap,
                                    20),
                        [probe isInstalledSystem]
-                       ? @"Connect another disk to install NextBSD on it."
+                       ? NSLocalizedString (@"Connect another disk to install "
+                                            @"NextBSD on it.", @"")
                        : [NSString stringWithFormat:
-                            @"No disk is big enough. NextBSD needs a disk "
-                            @"of at least %ld GB.", ISNeedGB ([probe need])],
+                            NSLocalizedString (@"No disk is big enough. NextBSD "
+                                               @"needs a disk of at least %ld GB.",
+                                               @""),
+                            ISNeedGB ([probe need])],
                        nil);
       [inside addSubview:label];
       [view addSubview:box];
     }
 
-  next = [self button:@"Next" action:@selector (next:) primary:YES];
+  next = [self button:NSLocalizedString (@"Next", @"") action:@selector (next:) primary:YES];
   [view addSubview:[self footWithButtons:
-      [NSArray arrayWithObjects:[self button:@"Back"
+      [NSArray arrayWithObjects:[self button:NSLocalizedString (@"Back", @"")
                                       action:@selector (back:)
                                      primary:NO], next, nil]]];
   [self reloadRows];
@@ -675,8 +682,8 @@ ISTitleFont (void)
                                        initWithFrame:[content bounds]]);
   CGFloat width = ISWindowWidth - 2 * ISMarginX, y;
 
-  [view addSubview:[self headerWithTitle:@"Installing NextBSD"
-                                subtitle:@"This takes a few minutes."
+  [view addSubview:[self headerWithTitle:NSLocalizedString (@"Installing NextBSD", @"")
+                                subtitle:NSLocalizedString (@"This takes a few minutes.", @"")
                                    badge:ISBadgeNone
                                    width:width]];
   y = ISMarginTop + 68 + 26;
@@ -686,13 +693,13 @@ ISTitleFont (void)
   [view addSubview:bar];
   y += 14 + ISLabelGap;
   statusText = ISLabel (NSMakeRect (ISMarginX, y, width / 2, 18),
-                        @"Preparing the disk…",
+                        NSLocalizedString (@"Preparing the disk…", @""),
                         [NSFont systemFontOfSize:11]);
   [statusText setTextColor:ISSecondaryColor ()];
   [view addSubview:statusText];
   remainingText = ISLabel (NSMakeRect (ISMarginX + width / 2, y, width / 2,
                                        18),
-                           @"Calculating time remaining…",
+                           NSLocalizedString (@"Calculating time remaining…", @""),
                            [NSFont systemFontOfSize:11]);
   [remainingText setAlignment:NSRightTextAlignment];
   [remainingText setTextColor:ISSecondaryColor ()];
@@ -705,17 +712,20 @@ ISTitleFont (void)
   ISFlippedView *view = AUTORELEASE ([[ISFlippedView alloc]
                                        initWithFrame:[content bounds]]);
 
-  [view addSubview:[self headerWithTitle:@"NextBSD couldn’t be installed"
-                                subtitle:@"Nothing on the disk can be used. "
-                                         @"Try again, or choose another disk."
+  [view addSubview:[self headerWithTitle:NSLocalizedString (@"NextBSD couldn’t be "
+                                                            @"installed", @"")
+                                subtitle:NSLocalizedString (@"Nothing on the disk "
+                                                            @"can be used. Try "
+                                                            @"again, or choose "
+                                                            @"another disk.", @"")
                                    badge:ISBadgeWarning
                                    width:ISWindowWidth - 2 * ISMarginX]];
   [view addSubview:[self footWithButtons:
       [NSArray arrayWithObjects:
-                 [self button:@"Choose Another Disk"
+                 [self button:NSLocalizedString (@"Choose Another Disk", @"")
                        action:@selector (chooseAnotherDisk:)
                       primary:NO],
-                 [self button:@"Try Again" action:@selector (next:)
+                 [self button:NSLocalizedString (@"Try Again", @"") action:@selector (next:)
                       primary:YES], nil]]];
   return view;
 }
@@ -732,19 +742,23 @@ ISTitleFont (void)
      to the helper reporting it done. */
   if (installSeconds >= 0)
     took = secs < 60
-      ? [NSString stringWithFormat:@"The installation took %ld second%s.",
-                  secs, secs == 1 ? "" : "s"]
-      : [NSString stringWithFormat:@"The installation took %ld min %ld s.",
-                  secs / 60, secs % 60];
-  [view addSubview:[self headerWithTitle:@"NextBSD is installed"
+      ? (secs == 1
+         ? NSLocalizedString (@"The installation took 1 second.", @"")
+         : [NSString stringWithFormat:
+              NSLocalizedString (@"The installation took %ld seconds.", @""),
+              secs])
+      : [NSString stringWithFormat:
+           NSLocalizedString (@"The installation took %ld min %ld s.", @""),
+           secs / 60, secs % 60];
+  [view addSubview:[self headerWithTitle:NSLocalizedString (@"NextBSD is installed", @"")
                                 subtitle:took
                                    badge:ISBadgeDone
                                    width:ISWindowWidth - 2 * ISMarginX]];
   /* As nextbsd-installer: Restart, then Shut Down, in that order. */
   [view addSubview:[self footWithButtons:
       [NSArray arrayWithObjects:
-        [self button:@"Restart" action:@selector (restart:) primary:YES],
-        [self button:@"Shut Down" action:@selector (shutDown:) primary:NO],
+        [self button:NSLocalizedString (@"Restart", @"") action:@selector (restart:) primary:YES],
+        [self button:NSLocalizedString (@"Shut Down", @"") action:@selector (shutDown:) primary:NO],
         nil]]];
   return view;
 }
@@ -759,10 +773,10 @@ ISTitleFont (void)
 - (NSString *)noteForDisk:(ISDisk *)disk
 {
   if ([disk isMedia])
-    return [probe isInstalledSystem] ? @"This is the current system"
-                                     : @"This is the installer";
+    return [probe isInstalledSystem] ? NSLocalizedString (@"This is the current system", @"")
+                                     : NSLocalizedString (@"This is the installer", @"");
   if ([disk bytes] < [probe need])
-    return @"Too small";
+    return NSLocalizedString (@"Too small", @"");
   return @"";
 }
 
@@ -905,8 +919,13 @@ ISTitleFont (void)
       return;
     }
   reason = [NSString stringWithFormat:
-               copy ? @"erase “%@” and copy this system onto it"
-                    : @"erase “%@” and install NextBSD on it",
+               copy ? NSLocalizedString (@"erase “%@” and copy this system "
+                                         @"onto it",
+                                         @"What the password panel asks to do, "
+                                         @"after “Installer wants to”")
+                    : NSLocalizedString (@"erase “%@” and install NextBSD on it",
+                                         @"What the password panel asks to do, "
+                                         @"after “Installer wants to”"),
                [disk model]];
   auth = [NBAuthorization authorizationWithRight:ISRight];
   if (![NBAuthorizationPanel obtainAuthorization:auth reason:reason
@@ -917,9 +936,10 @@ ISTitleFont (void)
                                  copy ? SH_INSTALL_COPY : SH_INSTALL_IMAGE);
   if (status != NBAuthorizationOK)
     {
-      NSRunAlertPanel (ISTitle, @"%@", @"OK", nil, nil,
+      NSRunAlertPanel (ISTitle, @"%@", NSLocalizedString (@"OK", @""), nil, nil,
                        status == NBAuthorizationInvalid
-                       ? @"This disk can't be used. Choose another disk."
+                       ? NSLocalizedString (@"This disk can't be used. Choose "
+                                            @"another disk.", @"")
                        : [NBAuthorization messageForStatus:status]);
       [self showScreen:ISScreenDisk];
       [self refresh:nil];
@@ -941,9 +961,11 @@ ISTitleFont (void)
 
 - (void)poll:(NSTimer *)timer
 {
-  static NSString *const phases[] = {
-    @"Preparing the disk…", @"Copying NextBSD…",
-    @"Setting up…", @"Finishing…"
+  NSString *phases[] = {
+    NSLocalizedString (@"Preparing the disk…", @""),
+    NSLocalizedString (@"Copying NextBSD…", @""),
+    NSLocalizedString (@"Setting up…", @""),
+    NSLocalizedString (@"Finishing…", @"")
   };
   int state, percent, phase, status;
 
@@ -985,23 +1007,26 @@ ISTitleFont (void)
   long minutes;
 
   if (phase > SH_INSTALL_COPYING)
-    return @"Less than a minute remaining";
+    return NSLocalizedString (@"Less than a minute remaining", @"");
   if (phase < SH_INSTALL_COPYING)
-    return @"Calculating time remaining…";
+    return NSLocalizedString (@"Calculating time remaining…", @"");
   if (copyStart == 0)
     {
       copyStart = now;
       copyStartPercent = percent;
     }
   if (now - copyStart < 8 || percent <= copyStartPercent)
-    return @"Calculating time remaining…";
+    return NSLocalizedString (@"Calculating time remaining…", @"");
   rate = (percent - copyStartPercent) / (now - copyStart);
   left = MAX (0, ISCopyEnd - percent) / rate + ISAfterCopySeconds;
   if (left < 60)
-    return @"Less than a minute remaining";
+    return NSLocalizedString (@"Less than a minute remaining", @"");
   minutes = (long) ceil (left / 60);
-  return [NSString stringWithFormat:@"About %ld minute%@ remaining", minutes,
-                   minutes > 1 ? @"s" : @""];
+  if (minutes == 1)
+    return NSLocalizedString (@"About 1 minute remaining", @"");
+  return [NSString stringWithFormat:
+                     NSLocalizedString (@"About %ld minutes remaining", @""),
+                   minutes];
 }
 
 - (void)restart:(id)sender
@@ -1019,7 +1044,7 @@ ISTitleFont (void)
 {
   if (status != NBAuthorizationOK)
     {
-      NSRunAlertPanel (ISTitle, @"%@", @"OK", nil, nil,
+      NSRunAlertPanel (ISTitle, @"%@", NSLocalizedString (@"OK", @""), nil, nil,
                        [NBAuthorization messageForStatus:status]);
       return;
     }
